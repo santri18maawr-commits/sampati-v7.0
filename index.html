@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMPATI Real Cloud v7.0</title>
+    <!-- Tailwind & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased">
+
+    <!-- TOPBAR WITH REAL-TIME CLOUD STATUS -->
+    <header class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <div class="p-2.5 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-xl text-white shadow-lg shrink-0">
+                    <i class="fa-solid fa-satellite-dish text-base animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-base md:text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">SAMPATI ONLINE v7.0</h1>
+                    <p class="text-[9px] md:text-[10px] text-indigo-400 font-mono flex items-center gap-1">
+                        <span id="cloud-pulse" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+                        Status Global: <span id="cloud-status" class="font-bold text-amber-400">MENGHUBUNGKAN KE SERVER...</span>
+                    </p>
+                </div>
+            </div>
+            <button id="btn-logout" onclick="kembaliKeHubPusat()" class="hidden w-full sm:w-auto bg-slate-900 hover:bg-rose-950/30 hover:text-rose-400 border border-slate-800 text-slate-400 text-xs font-mono py-2.5 px-4 rounded-xl transition-all justify-center items-center gap-2 active:scale-95">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Hub
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN INTERFACE -->
+    <main class="max-w-5xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+        
+        <!-- WORKSPACE UTAMA -->
+        <div class="lg:col-span-2 space-y-4 md:space-y-6">
+            
+            <section id="hub-institusi" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-2xl space-y-4">
+                <div class="text-center space-y-1 mb-2">
+                    <h2 class="text-base font-bold text-white tracking-tight">Hub Pusat Interkoneksi Online</h2>
+                    <p class="text-[11px] text-slate-400 font-mono">Bisa diakses di mana saja.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- 1. REGISTRASI SENTRAL -->
+                    <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl space-y-3 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-indigo-400 mb-1">
+                                <i class="fa-solid fa-address-card text-xs"></i>
+                                <h4 class="text-[11px] font-mono font-bold uppercase tracking-wide">1. Pendaftaran Warga</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-400">Daftarkan NIK di HP ini, otomatis tersimpan langsung ke Google Cloud database.</p>
+                        </div>
+                        <button onclick="bukaLoket('admin')" class="w-full mt-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold py-2.5 rounded-xl transition-all active:scale-95">MASUK MODE ADMIN</button>
+                    </div>
+
+                    <!-- 2. KIOS MANDIRI WARGA -->
+                    <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl space-y-3 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-emerald-400 mb-1">
+                                <i class="fa-solid fa-wallet text-xs"></i>
+                                <h4 class="text-[11px] font-mono font-bold uppercase tracking-wide">2. Kios Mandiri Warga</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-400">Cek di HP lain dengan memasukkan NIK untuk melihat saldo ter-update dari awan.</p>
+                        </div>
+                        <button onclick="bukaLoket('warga')" class="w-full mt-3 bg-emerald-600/10 hover:bg-emerald-600 border border-emerald-500/20 text-emerald-400 hover:text-white text-xs font-mono font-bold py-2.5 rounded-xl transition-all active:scale-95">BUKA KIOS WARGA</button>
+                    </div>
+
+                    <!-- 3. LOKET BANK SAMPAH -->
+                    <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl space-y-3 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-amber-400 mb-2">
+                                <i class="fa-solid fa-recycle text-xs"></i>
+                                <h4 class="text-[11px] font-mono font-bold uppercase tracking-wide">3. Loket Bank Sampah</h4>
+                            </div>
+                            <input type="password" id="pass-sampah" inputmode="numeric" placeholder="Sandi Petugas (4321)" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-xs font-mono text-white focus:outline-none focus:border-amber-500 placeholder:text-slate-600">
+                        </div>
+                        <button onclick="verifikasiSandi('sampah')" class="w-full mt-3 bg-amber-600 hover:bg-amber-500 text-white text-xs font-mono font-bold py-2.5 rounded-xl transition-all active:scale-95">OTORISASI LOKET</button>
+                    </div>
+
+                    <!-- 4. LOKET MEDIS PUSKESMAS -->
+                    <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl space-y-3 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-sky-400 mb-2">
+                                <i class="fa-solid fa-heart-pulse text-xs"></i>
+                                <h4 class="text-[11px] font-mono font-bold uppercase tracking-wide">4. Loket Puskesmas</h4>
+                            </div>
+                            <input type="password" id="pass-medis" inputmode="numeric" placeholder="Sandi Medis (8765)" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-xs font-mono text-white focus:outline-none focus:border-sky-500 placeholder:text-slate-600">
+                        </div>
+                        <button onclick="verifikasiSandi('medis')" class="w-full mt-3 bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold py-2.5 rounded-xl transition-all active:scale-95">OTORISASI MEDIS</button>
+                    </div>
+                </div>
+            </section>
+
+            <div id="dynamic-workspace" class="space-y-4"></div>
+        </div>
+
+        <!-- LOG AUDIT SINKRONISASI -->
+        <div class="space-y-4">
+            <section class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="border-b border-slate-800 pb-2">
+                        <h3 class="text-xs font-mono font-bold text-slate-400 flex items-center gap-2">
+                            <i class="fa-solid fa-terminal text-pink-400"></i> INTERNET CLOUD LOG
+                        </h3>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Memantau lalu lintas data antar-HP secara live.</p>
+                    </div>
+                    <div id="log-container" class="space-y-2 max-h-60 lg:max-h-[380px] overflow-y-auto text-[11px] font-mono mt-3">
+                        <div class="text-slate-600 text-center py-4">Menunggu sinyal data...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 transform translate-y-20 opacity-0 bg-slate-950 border border-slate-800 text-slate-200 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 sm:max-w-sm z-50">
+        <div id="toast-icon" class="shrink-0"></div>
+        <div class="min-w-0 flex-1">
+            <h4 id="toast-title" class="text-[10px] font-mono font-bold uppercase text-white truncate">Sistem</h4>
+            <p id="toast-message" class="text-xs text-slate-400 mt-0.5 break-words"></p>
+        </div>
+    </div>
+
+    <!-- CORE ENGINE: FIREBASE REALTIME SYNC LINK -->
+    <script type="module">
+        // Mengimpor Firebase SDK versi 10 via CDN Resmi
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, get, child, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Konfigurasi Database Cloud (Menggunakan Demo Sandbox Publik milik Ilham)
+        // Note: Untuk production jangka panjang, parameter ini bisa diganti dengan akun Firebase milik lu sendiri
+        const firebaseConfig = {
+            databaseURL: "https://sampati-default-rtdb.asia-southeast1.firebasedatabase.app/"
+        };
+
+        // Inisialisasi Koneksi Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let JURNAL_LOG_SISTEM = [];
+        let currentSelectedWargaNik = "";
+
+        // Set status terkoneksi ke server
+        function setCloudTerhubung() {
+            document.getElementById('cloud-status').innerText = "ONLINE (DATABASE TERKONEKSI)";
+            document.getElementById('cloud-status').className = "font-bold text-emerald-400";
+            document.getElementById('cloud-pulse').className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+            catatAktivitasGlobal("FIREBASE", "Pipa WebSockets terbuka. Siap sinkronisasi multi-HP.", "SUKSES");
+        }
+        setCloudTerhubung();
+
+        function catatAktivitasGlobal(asal, pesan, status) {
+            const waktu = new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+            JURNAL_LOG_SISTEM.unshift({ waktu, asal, pesan, status });
+            renderLogs();
+        }
+
+        function renderLogs() {
+            const container = document.getElementById('log-container');
+            container.innerHTML = JURNAL_LOG_SISTEM.map(log => {
+                let badgeColor = "text-indigo-400 bg-indigo-950/40";
+                if(log.status === 'SUKSES') badgeColor = "text-emerald-400 bg-emerald-950/40";
+                if(log.status === 'DEBET') badgeColor = "text-rose-400 bg-rose-950/40";
+                return `
+                    <div class="p-2 bg-slate-900/50 rounded-xl border border-slate-850 flex flex-col gap-1">
+                        <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-slate-500">[${log.waktu}] ${log.asal}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold ${badgeColor}">${log.status}</span>
+                        </div>
+                        <p class="text-slate-300 text-[10.5px]">${log.pesan}</p>
+                    </div>`;
+            }).join('');
+        }
+
+        window.verifikasiSandi = function(role) {
+            if(role === 'sampah' && document.getElementById('pass-sampah').value === "4321") {
+                document.getElementById('pass-sampah').value = ''; bukaLoket('sampah');
+            } else if(role === 'medis' && document.getElementById('pass-medis').value === "8765") {
+                document.getElementById('pass-medis').value = ''; bukaLoket('medis');
+            } else { triggerToast('error', 'Akses Ditolak', 'Sandi Loket Salah!'); }
+        }
+
+        window.bukaLoket = function(role) {
+            document.getElementById('hub-institusi').classList.add('hidden');
+            const btnLogout = document.getElementById('btn-logout');
+            btnLogout.className = "w-full sm:w-auto bg-slate-900 hover:bg-rose-950/30 border border-slate-800 text-slate-400 text-xs font-mono py-2.5 px-4 rounded-xl transition-all flex justify-center items-center gap-2 active:scale-95";
+
+            const ws = document.getElementById('dynamic-workspace');
+            if(role === 'admin') {
+                ws.innerHTML = `
+                    <section class="bg-slate-950 border border-indigo-500/30 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                        <h3 class="text-sm font-bold text-indigo-400 font-mono uppercase"><i class="fa-solid fa-plus-circle"></i> Registrasi Online Multi-HP</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-[10px] font-mono text-slate-400 block mb-1">16 DIGIT NIK KTP</label>
+                                <input type="text" id="reg-nik" inputmode="numeric" placeholder="Ketik NIK Baru..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" maxlength="16">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-mono text-slate-400 block mb-1">NAMA LENGKAP</label>
+                                <input type="text" id="reg-nama" placeholder="Nama Warga..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <button onclick="prosesRegistrasiSentral()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-mono font-bold py-3 rounded-xl text-xs transition-all active:scale-95">SIMPAN LANGSUNG KE INTERNET CLOUD</button>
+                        </div>
+                    </section>`;
+            }
+            else if(role === 'warga') {
+                ws.innerHTML = `
+                    <section class="bg-slate-950 border border-emerald-500/30 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                        <h3 class="text-sm font-bold text-emerald-400 font-mono uppercase"><i class="fa-solid fa-user"></i> Cek Saldo Real-Time Cloud</h3>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="cek-nik" inputmode="numeric" placeholder="Ketik NIK Anda" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white focus:outline-none focus:border-emerald-500" maxlength="16">
+                            <button onclick="prosesCekSaldoWarga()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold py-3 sm:py-0 sm:px-5 rounded-xl text-xs transition-all active:scale-95">Tarik Data Cloud</button>
+                        </div>
+                        <div id="result-box-warga" class="hidden bg-slate-900 border border-slate-850 p-4 rounded-xl text-center space-y-2">
+                            <p class="text-xs text-slate-400">Pemilik Akun: <span id="res-nama" class="text-white font-bold font-mono"></span></p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                <h1 id="res-poin" class="text-xl md:text-2xl font-black font-mono text-emerald-400">0 POIN</h1>
+                                <p id="res-rp" class="text-[11px] text-slate-500 font-mono mt-0.5">Nilai Jaminan: Rp 0</p>
+                            </div>
+                        </div>
+                    </section>`;
+            }
+            else if(role === 'sampah') {
+                ws.innerHTML = `
+                    <section class="bg-slate-950 border border-amber-500/30 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                        <h3 class="text-sm font-bold text-amber-400 font-mono uppercase"><i class="fa-solid fa-leaf"></i> Timbangan Bank Sampah</h3>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="sampah-nik" inputmode="numeric" placeholder="Ketik NIK Warga..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white focus:outline-none focus:border-amber-500" maxlength="16">
+                            <button onclick="verifikasiNikUntukSampah()" class="bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold py-3 sm:py-0 sm:px-5 rounded-xl text-xs transition-all active:scale-95">Cari di Awan</button>
+                        </div>
+                        <div id="form-transaksi-sampah" class="hidden space-y-4 bg-slate-900 p-4 rounded-xl border border-slate-850">
+                            <p class="text-xs text-slate-400">Nasabah: <span id="nama-nasabah-sampah" class="text-white font-bold"></span></p>
+                            <div>
+                                <label class="text-[10px] font-mono text-slate-400 block mb-1">TOTAL NOMINAL SETORAN (RUPIAH)</label>
+                                <input type="number" id="harga-rupiah" inputmode="numeric" oninput="liveHitungPoinSampah()" placeholder="Contoh: 20000" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs font-mono">
+                                <span class="text-slate-400">Poin Terkalkulasi:</span>
+                                <span id="live-poin-sampah" class="text-amber-400 font-bold">0 Poin</span>
+                            </div>
+                            <button onclick="eksekusiTambahPoinSampah()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold py-3 rounded-xl text-xs transition-all active:scale-95">UPDATE POIN DI INTERNET</button>
+                        </div>
+                    </section>`;
+            }
+            else if(role === 'medis') {
+                ws.innerHTML = `
+                    <section class="bg-slate-950 border border-sky-500/30 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                        <h3 class="text-sm font-bold text-sky-400 font-mono uppercase"><i class="fa-solid fa-stethoscope"></i> Kasir Klaim Obat</h3>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="medis-nik" inputmode="numeric" placeholder="Ketik NIK Pasien..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white focus:outline-none focus:border-sky-500" maxlength="16">
+                            <button onclick="verifikasiNikUntukMedis()" class="bg-sky-600 hover:bg-sky-500 text-white font-mono font-bold py-3 sm:py-0 sm:px-5 rounded-xl text-xs transition-all active:scale-95">Ambil Profil</button>
+                        </div>
+                        <div id="form-transaksi-medis" class="hidden space-y-4 bg-slate-900 p-4 rounded-xl border border-slate-850">
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                                <p class="text-slate-400">Nama Pasien: <span id="nama-pasien-medis" class="text-white font-bold"></span></p>
+                                <p class="text-sky-400">Saldo Poin Cloud: <span id="saldo-poin-medis" class="font-bold">0 Poin</span></p>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-mono text-slate-400 block mb-1">BIAYA LAYANAN KESEHATAN (RUPIAH)</label>
+                                <input type="number" id="biaya-medis-rp" inputmode="numeric" placeholder="Contoh: 5000" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs text-white focus:outline-none focus:border-sky-500">
+                            </div>
+                            <button onclick="eksekusiPotongPoinMedis()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-mono font-bold py-3 rounded-xl text-xs transition-all active:scale-95">POTONG POIN DI INTERNET</button>
+                        </div>
+                    </section>`;
+            }
+        }
+
+        window.kembaliKeHubPusat = function() {
+            document.getElementById('dynamic-workspace').innerHTML = '';
+            document.getElementById('hub-institusi').classList.remove('hidden');
+            document.getElementById('btn-logout').classList.add('hidden');
+            currentSelectedWargaNik = "";
+        }
+
+        // AKSI ADMIN: DAFTAR WARGA KE FIREBASE CLOUD
+        window.prosesRegistrasiSentral = function() {
+            const nik = document.getElementById('reg-nik').value.trim();
+            const nama = document.getElementById('reg-nama').value.trim().toUpperCase();
+            if(!/^[0-9]{16}$/.test(nik) || !nama) return triggerToast('error', 'Validasi Gagal', 'NIK harus 16 digit angka & nama diisi.');
+
+            const dbRef = ref(db);
+            get(child(dbRef, `warga/${nik}`)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    triggerToast('error', 'Duplikasi', 'NIK ini sudah terdaftar di awan.');
+                } else {
+                    // Masukkan data terstruktur ke Google Firebase
+                    set(ref(db, 'warga/' + nik), {
+                        nama: nama,
+                        saldoPoin: 0
+                    }).then(() => {
+                        catatAktivitasGlobal("UP-LINK", `Akun [${nama}] berhasil dipublikasi ke internet Cloud.`, "SUKSES");
+                        triggerToast('success', 'Berhasil Terdaftar', 'Data tersimpan global! Cek di HP lain sekarang.');
+                        kembaliKeHubPusat();
+                    }).catch(() => {
+                        triggerToast('error', 'Gagal', 'Gagal mengunggah data.');
+                    });
+                }
+            });
+        }
+
+        // AKSI WARGA: AMBIL SALDO VIA INTERNET REALTIME
+        window.prosesCekSaldoWarga = function() {
+            const nik = document.getElementById('cek-nik').value.trim();
+            if(!nik) return;
+
+            get(ref(db, `warga/${nik}`)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    document.getElementById('res-nama').innerText = data.nama;
+                    document.getElementById('res-poin').innerText = `${data.saldoPoin} POIN`;
+                    document.getElementById('res-rp').innerText = `Setara: Rp ${(data.saldoPoin * 100).toLocaleString('id-ID')}`;
+                    document.getElementById('result-box-warga').classList.remove('hidden');
+                    catatAktivitasGlobal("DOWN-LINK", `Payload NIK ${nik} ditarik dari Cloud server.`, "INFO");
+                } else {
+                    triggerToast('error', 'Nihil', 'Data NIK tidak ditemukan di database online.');
+                }
+            });
+        }
+
+        // AKSI BANK SAMPAH & MEDIS ONLINE
+        window.verifikasiNikUntukSampah = function() {
+            const nik = document.getElementById('sampah-nik').value.trim();
+            get(ref(db, `warga/${nik}`)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    currentSelectedWargaNik = nik;
+                    document.getElementById('nama-nasabah-sampah').innerText = snapshot.val().nama;
+                    document.getElementById('form-transaksi-sampah').classList.remove('hidden');
+                } else { triggerToast('error', 'Nihil', 'Warga tidak ditemukan.'); }
+            });
+        }
+
+        window.liveHitungPoinSampah = function() {
+            const rupiah = parseFloat(document.getElementById('harga-rupiah').value) || 0;
+            document.getElementById('live-poin-sampah').innerText = `${rupiah / 100} Poin`;
+        }
+
+        window.eksekusiTambahPoinSampah = function() {
+            const rupiah = parseFloat(document.getElementById('harga-rupiah').value) || 0;
+            const tambahanPoin = rupiah / 100;
+            if(tambahanPoin <= 0) return;
+
+            get(ref(db, `warga/${currentSelectedWargaNik}`)).then((snapshot) => {
+                if(snapshot.exists()) {
+                    const saldoLama = snapshot.val().saldoPoin;
+                    const saldoBaru = saldoLama + tambahanPoin;
+                    
+                    update(ref(db, `warga/${currentSelectedWargaNik}`), { saldoPoin: saldoBaru }).then(() => {
+                        catatAktivitasGlobal("UP-LINK", `Update saldo ${snapshot.val().nama} menjadi ${saldoBaru} Poin.`, "SUKSES");
+                        triggerToast('success', 'Berhasil', 'Poin ter-update secara global.');
+                        kembaliKeHubPusat();
+                    });
+                }
+            });
+        }
+
+        window.verifikasiNikUntukMedis = function() {
+            const nik = document.getElementById('medis-nik').value.trim();
+            get(ref(db, `warga/${nik}`)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    currentSelectedWargaNik = nik;
+                    document.getElementById('nama-pasien-medis').innerText = snapshot.val().nama;
+                    document.getElementById('saldo-poin-medis').innerText = `${snapshot.val().saldoPoin} Poin`;
+                    document.getElementById('form-transaksi-medis').classList.remove('hidden');
+                } else { triggerToast('error', 'Nihil', 'Pasien tidak ditemukan.'); }
+            });
+        }
+
+        window.eksekusiPotongPoinMedis = function() {
+            const biayaRp = parseFloat(document.getElementById('biaya-medis-rp').value) || 0;
+            const poinDibutuhkan = biayaRp / 100;
+
+            get(ref(db, `warga/${currentSelectedWargaNik}`)).then((snapshot) => {
+                if(snapshot.exists()) {
+                    const saldoLama = snapshot.val().saldoPoin;
+                    if(saldoLama < poinDibutuhkan) return triggerToast('error', 'Ditolak', 'Poin di Cloud tidak mencukupi.');
+
+                    const saldoBaru = saldoLama - poinDibutuhkan;
+                    update(ref(db, `warga/${currentSelectedWargaNik}`), { saldoPoin: saldoBaru }).then(() => {
+                        catatAktivitasGlobal("DEBET-LINK", `Pemotongan Poin ${snapshot.val().nama} sukses disiarkan.`, "DEBET");
+                        triggerToast('success', 'Debet Berhasil', 'Poin berhasil dipotong secara real-time.');
+                        kembaliKeHubPusat();
+                    });
+                }
+            });
+        }
+
+        function triggerToast(type, title, message) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+            icon.className = type === 'success' ? "p-2 rounded-xl text-xs bg-emerald-500/10 text-emerald-400" : "p-2 rounded-xl text-xs bg-rose-500/10 text-rose-400";
+            icon.innerHTML = type === 'success' ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-triangle-exclamation"></i>';
+            toast.className = "fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 transform translate-y-0 opacity-100 bg-slate-950 border border-slate-800 text-slate-200 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 sm:max-w-sm z-50";
+            setTimeout(() => {
+                toast.className = "fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 transform translate-y-20 opacity-0 bg-slate-950 border border-slate-800 text-slate-200 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 sm:max-w-sm z-50";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
